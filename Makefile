@@ -334,6 +334,7 @@ processor: modules
 		--file cmd/processor/Dockerfile \
 		--tag $(NUCLIO_DOCKER_PROCESSOR_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_PROCESSOR_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter processor,$(DOCKER_IMAGES_RULES)),)
@@ -503,6 +504,7 @@ handler-builder-python-onbuild: processor
 		--file pkg/processor/build/runtime/python/docker/onbuild/Dockerfile \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_PYTHON_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_PYTHON_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-python-onbuild,$(DOCKER_IMAGES_RULES)),)
@@ -534,6 +536,7 @@ handler-builder-golang-onbuild-alpine: build-builder
 		--file pkg/processor/build/runtime/golang/docker/onbuild/Dockerfile.alpine \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_GOLANG_ONBUILD_ALPINE_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_GOLANG_ONBUILD_ALPINE_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 .PHONY: handler-builder-golang-onbuild
@@ -553,6 +556,7 @@ handler-builder-golang-onbuild:
 		--file pkg/processor/build/runtime/golang/docker/onbuild/Dockerfile \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_GOLANG_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_GOLANG_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-golang-onbuild,$(DOCKER_IMAGES_RULES)),)
@@ -585,6 +589,7 @@ handler-builder-nodejs-onbuild: processor
 		--cache-from $(NUCLIO_DOCKER_HANDLER_BUILDER_NODEJS_ONBUILD_IMAGE_NAME_CACHE) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_NODEJS_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_NODEJS_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-nodejs-onbuild,$(DOCKER_IMAGES_RULES)),)
@@ -608,6 +613,7 @@ handler-builder-ruby-onbuild: processor
 		--cache-from $(NUCLIO_DOCKER_HANDLER_BUILDER_RUBY_ONBUILD_IMAGE_NAME_CACHE) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_RUBY_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_RUBY_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-ruby-onbuild,$(DOCKER_IMAGES_RULES)),)
@@ -632,6 +638,7 @@ handler-builder-dotnetcore-onbuild: processor
 		--file $(NUCLIO_ONBUILD_DOTNETCORE_DOCKERFILE_PATH) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_DOTNETCORE_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_DOTNETCORE_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-dotnetcore-onbuild,$(DOCKER_IMAGES_RULES)),)
@@ -655,6 +662,7 @@ handler-builder-java-onbuild: processor
 		--file pkg/processor/build/runtime/java/docker/onbuild/Dockerfile \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_JAVA_ONBUILD_IMAGE_NAME) \
 		--tag $(NUCLIO_DOCKER_HANDLER_BUILDER_JAVA_ONBUILD_IMAGE_NAME_CACHE) \
+		--platform $(NUCLIO_OS)/$(NUCLIO_ARCH) \
 		.
 
 ifneq ($(filter handler-builder-java-onbuild,$(DOCKER_IMAGES_RULES)),)
